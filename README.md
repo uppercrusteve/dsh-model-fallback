@@ -1,3 +1,5 @@
+[![CI](https://github.com/uppercrusteve/dsh-model-fallback/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/uppercrusteve/dsh-model-fallback/actions/workflows/ci.yml)
+
 # 模型回退（dsh-model-fallback）
 
 按默认配置，平时使用主模型 **DeepSeek-V4.1-Flash-1214**；流量高峰期该模型报错时，
@@ -68,6 +70,8 @@ node --test test/model-fallback.test.mjs
 单元测试只使用 Node 内置的 `node:test` 与伪造的 Host 接口，不需要启动 DSH。已验证环境：Node.js 24（Windows）。
 
 `test/integration.test.mjs` 是针对真实 DSH 运行时的集成测试：需要设置 `DSH_INSTALL_DIR`，并用 Electron 的 Node 模式（`ELECTRON_RUN_AS_NODE=1`）运行，具体见文件头注释；缺少 DSH 安装时该文件不会自动执行。
+
+GitHub Actions 的 CI workflow 在 `ubuntu-24.04` 上对 Node 20 / 22 / 24 分别执行 `node --check index.js` 与这组 17 个单元测试；集成测试依赖本机 DSH 安装，不在 CI 中运行（本地 8/8 通过）。
 
 ## 许可
 
