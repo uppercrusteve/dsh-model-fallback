@@ -1,0 +1,16 @@
+# 主模型 DeepSeek-V4.1-Flash-1214：平时固定使用；当供应商在尚未产出任何
+# 内容前返回限流/过载/服务端错误（429、5xx、超时等）时，同一请求自动改用
+# Qwen4-35B-A3B（默认与出错请求同供应商）重发。400/401/403/404 等客户端
+# 配置错误、用户取消、以及已开始产出后的错误原样透传。
+# 用 /modelfallback on|off|status 全局开关或查看状态。
+# 更换主/备模型时修改下面的 model（可选 provider 固定供应商）。
+- insert:
+    - id: model-fallback
+      name: '@local/dsh-model-fallback'
+      config:
+        enabled: true
+        primary:
+          model: DeepSeek-V4.1-Flash-1214
+        fallback:
+          model: Qwen4-35B-A3B
+        errorScope: server-side

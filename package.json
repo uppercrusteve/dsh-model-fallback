@@ -1,0 +1,28 @@
+{
+  "name": "@local/dsh-model-fallback",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Falls back to a backup model automatically when the primary model errors under heavy traffic; the primary model stays fixed otherwise.",
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model fallback",
+    "description": "Watches every streaming model call on the llm/stream waterfall. While the primary model (DeepSeek-V4.1-Flash-1214 by default) is healthy it is used as usual. When a primary call fails with a rate-limit, overload, server-side (429, 5xx, timeout) or transport error before any output was produced, the same request is automatically re-issued to the fallback model (Qwen4-35B-A3B by default) on the same provider, so heavy-traffic DeepSeek errors no longer fail the turn. Client-configuration errors (400/401/403/404), user cancellations, and failures after output has started pass through unchanged; if the fallback also fails, its error is shown as-is. Use /modelfallback on to enable, /modelfallback off to pause, and /modelfallback status to see the configuration and recent fallbacks; the switch lasts until this DSH process restarts. Change the primary and fallback models in this plugin row's config."
+  }
+}
